@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>André Cortinas e Persianas — Satisfação para o seu lar</title>
+  <meta name="description" content="Projeto, medição e instalação de cortinas e persianas sob medida, com acabamento impecável. São Paulo — SP." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#f3efe8",
+            "cream-dark": "#ebe5db",
+            card: "#faf8f3",
+            ink: "#23221f",
+            sub: "#6c685f",
+            line: "#ddd6ca",
+            night: "#1b1b1b",
+          },
+          fontFamily: {
+            syne: ["Syne", "sans-serif"],
+            sans: ["Urbanist", "sans-serif"],
+            mono: ["ui-monospace", "Menlo", "monospace"],
+          },
+          borderRadius: { card: "14px" },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { --phA: #e7e0d4; --phB: #ded5c6; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(34px);
+      transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Marquee / ticker */
+    @keyframes acp-marquee { to { transform: translateX(-50%); } }
+    .acp-mq { display: flex; width: max-content; animation: acp-marquee 32s linear infinite; }
+
+    /* Rolling nav links */
+    .roll { display: inline-flex; flex-direction: column; height: 1.15em; overflow: hidden; line-height: 1.15em; }
+    .roll .blk { transition: transform .5s cubic-bezier(.7,0,.2,1); }
+    .roll:hover .blk { transform: translateY(-100%); }
+
+    /* Nav link: sublinhado animado (hover + aba ativa via scrollspy) */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1.5px;
+      background: currentColor; transform: scaleX(0); transform-origin: left;
+      transition: transform .45s cubic-bezier(.7,0,.2,1); opacity: .85;
+    }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+    /* Menu mobile (hambúrguer + overlay) */
+    .menu-bar { display: block; width: 24px; height: 2px; background: #f5f2ec; border-radius: 2px;
+      transition: transform .3s ease, opacity .25s ease; }
+    #menuBtn.open .menu-bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    #menuBtn.open .menu-bar:nth-child(2) { opacity: 0; }
+    #menuBtn.open .menu-bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    #mobileMenu { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
+    #mobileMenu.open { opacity: 1; visibility: visible; }
+    #mobileMenu a { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
+    #mobileMenu.open a { opacity: 1; transform: none; }
+    #mobileMenu.open a:nth-child(1) { transition-delay: .05s; }
+    #mobileMenu.open a:nth-child(2) { transition-delay: .10s; }
+    #mobileMenu.open a:nth-child(3) { transition-delay: .15s; }
+    #mobileMenu.open a:nth-child(4) { transition-delay: .20s; }
+
+    /* Gallery hover */
+    .gimg { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+    .gcap { transform: translateY(14px); opacity: 0; transition: .55s; }
+    .gov  { opacity: 0; transition: opacity .5s; }
+    .gal:hover .gimg { transform: scale(1.08); }
+    .gal:hover .gcap { transform: none; opacity: 1; }
+    .gal:hover .gov  { opacity: 1; }
+
+    /* Product card arrow */
+    .parrow { transition: transform .4s; }
+    .prod:hover .parrow { transform: translateX(8px); }
+
+    /* Backgrounds */
+    .hero-stripes { background: repeating-linear-gradient(135deg, #2c2c29 0 18px, #232320 18px 36px); }
+    .hero-veil { background: linear-gradient(180deg, rgba(20,20,18,.62) 0%, rgba(20,20,18,.30) 38%, rgba(20,20,18,.72) 100%); }
+    .gal-veil { background: linear-gradient(180deg, transparent 40%, rgba(20,20,18,.6)); }
+    .ph    { background: repeating-linear-gradient(135deg, var(--phA) 0 16px, var(--phB) 16px 32px); }
+    .ph-sm { background: repeating-linear-gradient(135deg, var(--phA) 0 14px, var(--phB) 14px 28px); }
+
+    /* Underline grow link */
+    .ul-grow { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat;
+      background-size: 0 1.5px; background-position: 0 100%; transition: background-size .5s; padding-bottom: 3px; }
+    .ul-grow:hover { background-size: 100% 1.5px; }
+  </style>
+</head>
+
+<body class="font-sans bg-cream text-ink text-[17px] leading-[1.7] overflow-x-hidden antialiased">
+
+  <!-- ===================== HERO + NAV ===================== -->
+  <section class="relative min-h-[88vh] md:min-h-[96vh] flex flex-col">
+    <div class="absolute inset-0 hero-stripes"></div>
+    <!-- imagem de fundo do hero (troque img/hero.jpg pela sua foto ~1920×1080, 16:9) -->
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('img/img_hero2.webp')"></div>
+    <div class="absolute inset-0 hero-veil"></div>
+    <div class="hidden sm:block absolute right-[18px] bottom-[14px] font-mono text-[11px] tracking-[.16em] uppercase text-white/55">[ foto · ambiente amplo · cortina wave ]</div>
+
+    <!-- Navbar -->
+    <nav class="relative z-[50] flex items-center justify-between py-[22px] sm:py-[30px] px-[clamp(24px,5vw,64px)]">
+      <a href="#" class="no-underline text-[#f5f2ec] flex flex-col leading-none">
+        <span class="font-syne font-bold text-[21px] tracking-[.02em]">André</span>
+        <span class="font-mono text-[9.5px] tracking-[.34em] uppercase text-[#f5f2ec]/70 mt-[5px]">Cortinas · Persianas</span>
+      </a>
+      <div class="hidden sm:flex gap-[30px] font-syne font-semibold text-[14px] tracking-[.05em] uppercase">
+        <a href="#sobre" class="roll nav-link no-underline text-[#f5f2ec]"><span class="blk">Sobre</span><span class="blk">Sobre</span></a>
+        <a href="#produtos" class="roll nav-link no-underline text-[#f5f2ec]"><span class="blk">Produtos</span><span class="blk">Produtos</span></a>
+        <a href="#galeria" class="roll nav-link no-underline text-[#f5f2ec]"><span class="blk">Galeria</span><span class="blk">Galeria</span></a>
+        <a href="#orcamento" class="roll nav-link no-underline text-[#f5f2ec]"><span class="blk">Contato</span><span class="blk">Contato</span></a>
+      </div>
+      <!-- Botão hambúrguer (mobile) -->
+      <button id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu" class="sm:hidden inline-flex flex-col items-center justify-center gap-[6px] w-[44px] h-[44px] -mr-[6px]">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </nav>
+
+    <!-- Hero content -->
+    <div class="relative z-[4] flex-1 flex items-center px-[clamp(24px,5vw,64px)] pb-[clamp(60px,7vw,96px)]">
+      <div class="max-w-[880px]">
+        <div class="reveal font-mono text-[12px] tracking-[.3em] uppercase text-[#f5f2ec]/[.78] mb-[26px]">Cortinas · Persianas · Manutenção</div>
+        <h1 class="reveal font-syne font-bold text-[#f7f4ee] text-[clamp(40px,6.6vw,92px)] leading-[1.02] tracking-[-.02em] mb-[26px] [text-wrap:balance]">Cada janela merece uma moldura sob medida.</h1>
+        <p class="reveal max-w-[540px] text-[#f5f2ec]/[.82] text-[clamp(17px,1.5vw,20px)] mb-[40px]">Satisfação para o seu lar — projeto, medição e instalação de cortinas e persianas com acabamento impecável.</p>
+        <div class="reveal flex flex-col sm:flex-row sm:flex-wrap gap-[14px] sm:gap-[16px] items-stretch sm:items-center">
+          <a href="https://wa.me/5594992938370?text=Olá%20André!%20Vi%20o%20seu%20trabalho%20e%20gostaria%20de%20um%20orçamento%20para%20cortinas%20e%20persianas." class="inline-flex justify-center w-full sm:w-auto items-center gap-[12px] py-[17px] px-[32px] bg-cream text-night font-syne font-semibold text-[14px] tracking-[.05em] uppercase no-underline rounded-card transition-transform duration-[400ms] hover:-translate-y-[3px]">Solicitar orçamento <span class="text-[17px]">→</span></a>
+          <a href="#produtos" class="inline-flex justify-center w-full sm:w-auto items-center gap-[12px] py-[17px] px-[30px] border border-[#f5f2ec]/40 text-[#f5f2ec] font-syne font-semibold text-[14px] tracking-[.05em] uppercase no-underline rounded-card transition-[border-color,background] duration-[400ms] hover:border-[#f5f2ec]/90 hover:bg-[#f5f2ec]/[.08]">Ver produtos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu mobile (overlay full-screen) -->
+  <div id="mobileMenu" class="sm:hidden fixed inset-0 z-[40] bg-night/95 backdrop-blur-sm flex flex-col items-center justify-center gap-[28px] font-syne font-semibold uppercase tracking-[.03em] text-[clamp(26px,8vw,40px)]">
+    <a href="#sobre" class="text-[#f5f2ec] no-underline">Sobre</a>
+    <a href="#produtos" class="text-[#f5f2ec] no-underline">Produtos</a>
+    <a href="#galeria" class="text-[#f5f2ec] no-underline">Galeria</a>
+    <a href="#orcamento" class="text-[#f5f2ec] no-underline">Contato</a>
+  </div>
+
+  <!-- ===================== SOBRE ===================== -->
+  <section id="sobre" class="py-[clamp(80px,10vw,150px)] px-[clamp(24px,5vw,64px)]">
+    <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-[1.05fr_.95fr] gap-[clamp(40px,6vw,90px)] items-center">
+      <div>
+        <div class="reveal font-mono text-[12px] tracking-[.28em] uppercase text-sub mb-[22px]">— Sobre nós</div>
+        <h2 class="reveal font-syne font-bold text-[clamp(30px,4vw,52px)] leading-[1.06] tracking-[-.02em] mb-[30px] text-ink">Há mais de uma década vestindo janelas.</h2>
+        <p class="reveal mb-[22px] text-sub max-w-[520px]">A André Cortinas e Persianas nasceu de um cuidado simples: fazer cada ambiente parecer mais o seu. Trabalhamos lado a lado com famílias, arquitetos e empresas para escolher o tecido, a luz e o caimento certos para cada janela.</p>
+        <p class="reveal mb-[34px] text-sub max-w-[520px]">Da medição à instalação, cuidamos de tudo com acabamento impecável e prazos em que você pode confiar. Sob medida, sempre.</p>
+        <a href="#orcamento" class="reveal ul-grow inline-block text-ink font-syne font-semibold text-[16px] no-underline">contato@andrecortinas.com.br</a>
+      </div>
+      <div class="reveal relative aspect-[4/5] rounded-card overflow-hidden ph">
+        <img src="img/Gemini_office.webp" alt="Equipe André Cortinas e Persianas no atelier" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUTOS ===================== -->
+  <section id="produtos" class="bg-cream-dark py-[clamp(80px,10vw,150px)] px-[clamp(24px,5vw,64px)]">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-[30px] items-end mb-[clamp(48px,6vw,80px)]">
+        <div>
+          <div class="reveal font-mono text-[12px] tracking-[.28em] uppercase text-sub mb-[20px]">— O que fazemos</div>
+          <h2 class="reveal font-syne font-bold text-[clamp(30px,4vw,52px)] leading-[1.06] tracking-[-.02em] text-ink">Produtos sob medida</h2>
+        </div>
+        <p class="reveal text-sub max-w-[460px] md:justify-self-end">Do trilho suíço discreto às persianas que filtram a luz na medida certa — uma solução para cada ambiente e cada rotina.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[clamp(16px,2vw,26px)]">
+        <!-- card 01 -->
+        <a href="#orcamento" class="prod reveal no-underline flex flex-col bg-card rounded-card overflow-hidden transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(30,28,24,.14)]">
+          <div class="relative aspect-[4/3] ph-sm"><span class="absolute left-[14px] bottom-[12px] font-mono text-[10px] tracking-[.12em] uppercase text-sub">[ cortina wave ]</span></div>
+          <div class="p-[26px] pb-[28px] flex-1 flex flex-col">
+            <h3 class="font-syne font-semibold text-[22px] mb-[10px] text-ink">Sistema Wave</h3>
+            <p class="mb-[22px] text-sub text-[15px] flex-1">Ondas perfeitas e uniformes no elegante trilho suíço. O caimento mais sofisticado para tecidos.</p>
+            <div class="flex justify-between items-center"><span class="font-mono text-[13px] text-sub">01</span><span class="parrow text-[18px] text-ink">→</span></div>
+          </div>
+        </a>
+        <!-- card 02 -->
+        <a href="#orcamento" class="prod reveal no-underline flex flex-col bg-card rounded-card overflow-hidden transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(30,28,24,.14)]">
+          <div class="relative aspect-[4/3] ph-sm"><span class="absolute left-[14px] bottom-[12px] font-mono text-[10px] tracking-[.12em] uppercase text-sub">[ cortina rolô ]</span></div>
+          <div class="p-[26px] pb-[28px] flex-1 flex flex-col">
+            <h3 class="font-syne font-semibold text-[22px] mb-[10px] text-ink">Cortina Rolô</h3>
+            <p class="mb-[22px] text-sub text-[15px] flex-1">Praticidade e linhas limpas. Tecidos screen, translúcidos ou blackout para controlar a luz com um toque.</p>
+            <div class="flex justify-between items-center"><span class="font-mono text-[13px] text-sub">02</span><span class="parrow text-[18px] text-ink">→</span></div>
+          </div>
+        </a>
+        <!-- card 03 -->
+        <a href="#orcamento" class="prod reveal no-underline flex flex-col bg-card rounded-card overflow-hidden transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(30,28,24,.14)]">
+          <div class="relative aspect-[4/3] ph-sm"><span class="absolute left-[14px] bottom-[12px] font-mono text-[10px] tracking-[.12em] uppercase text-sub">[ cortina romana ]</span></div>
+          <div class="p-[26px] pb-[28px] flex-1 flex flex-col">
+            <h3 class="font-syne font-semibold text-[22px] mb-[10px] text-ink">Cortina Romana</h3>
+            <p class="mb-[22px] text-sub text-[15px] flex-1">Dobras horizontais que aquecem o ambiente. O charme do tecido com a funcionalidade de uma persiana.</p>
+            <div class="flex justify-between items-center"><span class="font-mono text-[13px] text-sub">03</span><span class="parrow text-[18px] text-ink">→</span></div>
+          </div>
+        </a>
+        <!-- card 04 -->
+        <a href="#orcamento" class="prod reveal no-underline flex flex-col bg-card rounded-card overflow-hidden transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(30,28,24,.14)]">
+          <div class="relative aspect-[4/3] ph-sm"><span class="absolute left-[14px] bottom-[12px] font-mono text-[10px] tracking-[.12em] uppercase text-sub">[ cortina painel ]</span></div>
+          <div class="p-[26px] pb-[28px] flex-1 flex flex-col">
+            <h3 class="font-syne font-semibold text-[22px] mb-[10px] text-ink">Cortina Painel</h3>
+            <p class="mb-[22px] text-sub text-[15px] flex-1">Painéis deslizantes de linhas retas. Ideais para grandes vãos e divisórias com ar contemporâneo.</p>
+            <div class="flex justify-between items-center"><span class="font-mono text-[13px] text-sub">04</span><span class="parrow text-[18px] text-ink">→</span></div>
+          </div>
+        </a>
+        <!-- card 05 -->
+        <a href="#orcamento" class="prod reveal no-underline flex flex-col bg-card rounded-card overflow-hidden transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(30,28,24,.14)]">
+          <div class="relative aspect-[4/3] ph-sm"><span class="absolute left-[14px] bottom-[12px] font-mono text-[10px] tracking-[.12em] uppercase text-sub">[ persiana vertical ]</span></div>
+          <div class="p-[26px] pb-[28px] flex-1 flex flex-col">
+            <h3 class="font-syne font-semibold text-[22px] mb-[10px] text-ink">Persiana Vertical</h3>
+            <p class="mb-[22px] text-sub text-[15px] flex-1">Lâminas que giram para dosar a claridade. Excelente para portas de vidro e janelas amplas.</p>
+            <div class="flex justify-between items-center"><span class="font-mono text-[13px] text-sub">05</span><span class="parrow text-[18px] text-ink">→</span></div>
+          </div>
+        </a>
+        <!-- card 06 -->
+        <a href="#orcamento" class="prod reveal no-underline flex flex-col bg-card rounded-card overflow-hidden transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(30,28,24,.14)]">
+          <div class="relative aspect-[4/3] ph-sm"><span class="absolute left-[14px] bottom-[12px] font-mono text-[10px] tracking-[.12em] uppercase text-sub">[ persiana horizontal ]</span></div>
+          <div class="p-[26px] pb-[28px] flex-1 flex flex-col">
+            <h3 class="font-syne font-semibold text-[22px] mb-[10px] text-ink">Persiana Horizontal</h3>
+            <p class="mb-[22px] text-sub text-[15px] flex-1">Clássica em madeira ou alumínio. Controle preciso da luz com um visual atemporal e elegante.</p>
+            <div class="flex justify-between items-center"><span class="font-mono text-[13px] text-sub">06</span><span class="parrow text-[18px] text-ink">→</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="reveal flex flex-wrap gap-[12px] mt-[36px]">
+        <span class="py-[9px] px-[18px] border border-line rounded-full text-[13px] font-syne font-medium tracking-[.03em] text-ink">Blackout</span>
+        <span class="py-[9px] px-[18px] border border-line rounded-full text-[13px] font-syne font-medium tracking-[.03em] text-ink">Motorização</span>
+        <span class="py-[9px] px-[18px] border border-line rounded-full text-[13px] font-syne font-medium tracking-[.03em] text-ink">Double Vision</span>
+        <span class="py-[9px] px-[18px] border border-line rounded-full text-[13px] font-syne font-medium tracking-[.03em] text-ink">Tecido screen</span>
+        <span class="py-[9px] px-[18px] border border-line rounded-full text-[13px] font-syne font-medium tracking-[.03em] text-ink">Trilho suíço</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALERIA ===================== -->
+  <section id="galeria" class="py-[clamp(80px,10vw,150px)] px-[clamp(24px,5vw,64px)]">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="flex justify-between items-end flex-wrap gap-[24px] mb-[clamp(40px,5vw,64px)]">
+        <div>
+          <div class="reveal font-mono text-[12px] tracking-[.28em] uppercase text-sub mb-[20px]">— Ambientes reais</div>
+          <h2 class="reveal font-syne font-bold text-[clamp(30px,4vw,52px)] leading-[1.06] tracking-[-.02em] text-ink">Projetos</h2>
+        </div>
+        <a href="#orcamento" class="reveal ul-grow text-ink font-syne font-semibold text-[15px] no-underline">Quero algo assim →</a>
+      </div>
+
+      <div class="grid grid-cols-2 grid-flow-dense auto-rows-[clamp(140px,40vw,180px)] gap-[clamp(10px,1.4vw,18px)] md:grid-cols-12 md:grid-flow-row md:auto-rows-[200px]">
+        <a href="#galeria" class="gal reveal col-span-2 row-span-2 md:col-span-6 md:row-span-2 relative overflow-hidden rounded-card block no-underline">
+          <div class="gimg absolute inset-0 ph"></div>
+          <div class="gov absolute inset-0 gal-veil"></div>
+          <span class="gcap absolute left-[20px] bottom-[18px] text-[#f5f2ec] font-syne font-semibold text-[18px]">Sala de estar · Wave</span>
+        </a>
+        <a href="#galeria" class="gal reveal col-span-1 row-span-1 md:col-span-3 md:row-span-1 relative overflow-hidden rounded-card block no-underline">
+          <div class="gimg absolute inset-0 ph"></div>
+          <div class="gov absolute inset-0 gal-veil"></div>
+          <span class="gcap absolute left-[18px] bottom-[16px] text-[#f5f2ec] font-syne font-semibold text-[16px]">Quarto casal</span>
+        </a>
+        <a href="#galeria" class="gal reveal col-span-1 row-span-2 md:col-span-3 md:row-span-2 relative overflow-hidden rounded-card block no-underline">
+          <div class="gimg absolute inset-0 ph"></div>
+          <div class="gov absolute inset-0 gal-veil"></div>
+          <span class="gcap absolute left-[18px] bottom-[16px] text-[#f5f2ec] font-syne font-semibold text-[16px]">Suíte máster · Blackout</span>
+        </a>
+        <a href="#galeria" class="gal reveal col-span-1 row-span-1 md:col-span-3 md:row-span-1 relative overflow-hidden rounded-card block no-underline">
+          <div class="gimg absolute inset-0 ph"></div>
+          <div class="gov absolute inset-0 gal-veil"></div>
+          <span class="gcap absolute left-[18px] bottom-[16px] text-[#f5f2ec] font-syne font-semibold text-[16px]">Home office</span>
+        </a>
+        <a href="#galeria" class="gal reveal col-span-2 row-span-1 md:col-span-4 md:row-span-1 relative overflow-hidden rounded-card block no-underline">
+          <div class="gimg absolute inset-0 ph"></div>
+          <div class="gov absolute inset-0 gal-veil"></div>
+          <span class="gcap absolute left-[18px] bottom-[16px] text-[#f5f2ec] font-syne font-semibold text-[16px]">Cozinha gourmet</span>
+        </a>
+        <a href="#galeria" class="gal reveal col-span-2 row-span-1 md:col-span-5 md:row-span-1 relative overflow-hidden rounded-card block no-underline">
+          <div class="gimg absolute inset-0 ph"></div>
+          <div class="gov absolute inset-0 gal-veil"></div>
+          <span class="gcap absolute left-[18px] bottom-[16px] text-[#f5f2ec] font-syne font-semibold text-[16px]">Varanda · Painel</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TICKER ===================== -->
+  <div class="border-y border-line py-[26px] overflow-hidden">
+    <div class="acp-mq">
+      <div class="flex items-center gap-[40px] pr-[40px] font-syne font-semibold text-[clamp(20px,2.4vw,30px)] text-ink whitespace-nowrap">
+        <span>Sob medida</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Medição grátis</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Instalação própria</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Trilho suíço</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Motorização</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Blackout</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span>
+      </div>
+      <div class="flex items-center gap-[40px] pr-[40px] font-syne font-semibold text-[clamp(20px,2.4vw,30px)] text-ink whitespace-nowrap" aria-hidden="true">
+        <span>Sob medida</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Medição grátis</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Instalação própria</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Trilho suíço</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Motorização</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span><span>Blackout</span><span class="w-[9px] h-[9px] bg-sub rotate-45 flex-none"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CTA + FOOTER ===================== -->
+  <footer id="orcamento" class="bg-night text-[#f1efe9] pt-[clamp(80px,10vw,140px)] px-[clamp(24px,5vw,64px)] pb-[48px]">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="reveal text-center max-w-[780px] mx-auto mb-[clamp(64px,8vw,110px)]">
+        <div class="font-mono text-[12px] tracking-[.3em] uppercase text-[#f1efe9]/60 mb-[26px]">— Vamos começar</div>
+        <h2 class="font-syne font-bold text-[clamp(34px,5.4vw,72px)] leading-[1.04] tracking-[-.02em] mb-[24px]">Vamos vestir as suas janelas?</h2>
+        <p class="text-[#f1efe9]/[.72] text-[clamp(16px,1.5vw,19px)] mb-[40px]">Medição e orçamento sem compromisso. Conte o seu projeto e a gente cuida do resto.</p>
+        <a href="https://wa.me/5594992938370?text=Olá%20André!%20Vi%20o%20seu%20trabalho%20e%20gostaria%20de%20um%20orçamento%20para%20cortinas%20e%20persianas." class="inline-flex items-center gap-[12px] py-[18px] px-[36px] bg-cream text-night font-syne font-semibold text-[15px] tracking-[.05em] uppercase no-underline rounded-card transition-transform duration-[400ms] hover:-translate-y-[3px]">Solicitar orçamento <span class="text-[18px]">→</span></a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-[40px] pt-[48px] border-t border-[#f1efe9]/[.14]">
+        <div>
+          <div class="font-syne font-bold text-[22px] tracking-[.02em] mb-[8px]">André</div>
+          <div class="font-mono text-[10px] tracking-[.32em] uppercase text-[#f1efe9]/60">Cortinas · Persianas</div>
+        </div>
+        <div>
+          <h5 class="font-syne font-semibold text-[15px] mb-[16px] text-[#f1efe9]">Contato</h5>
+          <p class="text-[#f1efe9]/[.66] text-[15px] leading-[1.9]">contato@andrecortinas.com.br<br />(94) 9 9293-8370</p>
+        </div>
+        <div>
+          <h5 class="font-syne font-semibold text-[15px] mb-[16px] text-[#f1efe9]">Atendimento</h5>
+          <p class="text-[#f1efe9]/[.66] text-[15px] leading-[1.9]">Tucuruí — PA<br />Seg a Sáb · 9h às 18h</p>
+        </div>
+        <div>
+          <h5 class="font-syne font-semibold text-[15px] mb-[16px] text-[#f1efe9]">Social</h5>
+          <div class="flex flex-col gap-[8px]">
+            <a href="https://www.instagram.com/andre_cortinas.persianas/" class="text-[#f1efe9]/[.66] no-underline text-[15px] transition-colors duration-300 hover:text-[#f1efe9]" target="_blank">Instagram</a>
+            <a href="https://wa.me/5594992938370?text=Olá%20André!%20Vi%20o%20seu%20trabalho%20e%20gostaria%20de%20um%20orçamento%20para%20cortinas%20e%20persianas." class="text-[#f1efe9]/[.66] no-underline text-[15px] transition-colors duration-300 hover:text-[#f1efe9]" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-[44px] text-center text-[13px] text-[#f1efe9]/40">© <span id="year">2026</span> André Cortinas e Persianas · Satisfação para o seu lar</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // ---- Reveal on scroll (cada elemento aparece ao entrar na viewport) ----
+      var reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        // Sem IntersectionObserver: mostra tudo (sem animação)
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      // ---- Scrollspy: marca a aba da seção atual com transição suave ----
+      var navLinks = document.querySelectorAll(".nav-link");
+      var byId = {};
+      navLinks.forEach(function (l) {
+        var id = (l.getAttribute("href") || "").replace("#", "");
+        if (id) byId[id] = l;
+      });
+      var sections = Object.keys(byId)
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var spy = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                navLinks.forEach(function (l) { l.classList.remove("active"); });
+                var link = byId[e.target.id];
+                if (link) link.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+        );
+        sections.forEach(function (s) { spy.observe(s); });
+      }
+
+      // ---- Menu mobile (hambúrguer) ----
+      var menuBtn = document.getElementById("menuBtn");
+      var mobileMenu = document.getElementById("mobileMenu");
+      function setMenu(open) {
+        if (!menuBtn || !mobileMenu) return;
+        menuBtn.classList.toggle("open", open);
+        mobileMenu.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", function () {
+          setMenu(!mobileMenu.classList.contains("open"));
+        });
+        mobileMenu.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () { setMenu(false); });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") setMenu(false);
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 640) setMenu(false);
+        });
+      }
+
+      // ---- Footer year ----
+      var y = document.getElementById("year");
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
+
+
+
